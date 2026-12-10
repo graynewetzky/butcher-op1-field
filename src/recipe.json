@@ -1,0 +1,81 @@
+{
+  "about": "BUTCHER: a sampler that records the live input (microphone, line, radio, USB, or the unit's own mix) straight into its own memory through a listening sound stage, with no tape, by hand or by threshold with pre-roll, up to 60 s stereo, or takes in what was lifted from the tape. It cuts the sample into up to 24 chops on the 24 keys (by hand, in equal parts, at the strongest hits, or by ear while it plays), each with pitch, volume, pan, filter, envelope, direction, play mode and choke group, plays them as a drum engine that sounds, takes such a performance as a new sample, writes the colour of old samplers into a sample or brings it to a peak, and keeps recordings, chops and 24 projects in its folder. It changes no place of the firmware.",
+  "name": "butcher",
+  "version": 12,
+  "interface": 1,
+  "build": "butcher",
+  "sources": [
+    "examples/butcher/butcher.cpp",
+    "examples/butcher/butcher_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "butcher_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "butcher_input",
+    "folders": [
+      {
+        "name": "butcher",
+        "place": "butcher",
+        "shown": false
+      }
+    ],
+    "asks": [
+      {
+        "kind": "memory",
+        "name": "one",
+        "bytes": 10671668,
+        "align": 32
+      },
+      {
+        "kind": "memory",
+        "name": "two",
+        "bytes": 10671668,
+        "align": 32
+      },
+      {
+        "kind": "memory",
+        "name": "work",
+        "bytes": 213760,
+        "align": 32
+      },
+      {
+        "kind": "stage",
+        "name": "tap",
+        "point": "master_out",
+        "cycles": 5000,
+        "listens": true,
+        "memory": "one",
+        "process": "butcher_tap"
+      },
+      {
+        "kind": "stage",
+        "name": "hear",
+        "point": "master_out",
+        "cycles": 3000,
+        "listens": false,
+        "process": "butcher_hear"
+      },
+      {
+        "kind": "drum engine",
+        "name": "butcher",
+        "shown": "butcher_shown",
+        "render": "butcher_render",
+        "reset": null,
+        "cycles": 20000,
+        "voice_bytes": 0,
+        "voice_align": 4,
+        "stereo": true
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
